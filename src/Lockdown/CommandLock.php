@@ -39,7 +39,7 @@ class CommandLock
                 if (!empty(config('process-manager.notify_on_soft_lock'))) {
                     Mail::to(config('process-manager.notify_on_soft_lock'))->send(
                         new LockdownMail(
-                            config('app.name') . ' - soft lock detected',
+                            LockdownMail::translate('soft_lock.subject', ['app' => config('app.name')]),
                             sprintf('Found old soft-lock on command %s: %s', $lockKey, self::storage()->get($lockKey)),
                             LockdownMail::LOCKDOWN_TYPE_SOFTLY,
                             [],

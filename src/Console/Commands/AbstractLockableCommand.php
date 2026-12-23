@@ -5,6 +5,7 @@ namespace Movecloser\ProcessManager\Console\Commands;
 use Illuminate\Mail\Message;
 use Illuminate\Support\Facades\Mail;
 use Movecloser\ProcessManager\Lockdown\CommandLock;
+use Movecloser\ProcessManager\Lockdown\Mail\Lockdown;
 use Movecloser\ProcessManager\Support\LockHelper;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -59,7 +60,7 @@ abstract class AbstractLockableCommand extends \Illuminate\Console\Command
                     ]),
                     static function (Message $message) {
                         $message->to(config('app.notify_on_error'))
-                            ->subject(sprintf('[%s] %s | Microservice - command aborted: %s', config('app.env'), config('app.name'), static::class))
+                            ->subject(Lockdown::translate('command_aborted.subject', ['env' => config('app.env'), 'app' => config('app.name'), 'command' => static::class]))
                             ->from(config('mail.from.address'), config('mail.from.name'));
                     }
                 );

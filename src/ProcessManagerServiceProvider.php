@@ -34,6 +34,9 @@ class ProcessManagerServiceProvider extends ServiceProvider
             $this->loadViewsFrom(__DIR__ . '/../resources/views', 'process-manager');
         }
 
+        $this->loadTranslationsFrom(__DIR__ . '/../resources/lang', 'process-manager');
+        $this->publishes([__DIR__ . '/../resources/lang' => $this->app->langPath('vendor/process-manager')], 'lang');
+
         if ($this->app->runningInConsole()) {
             $this->publishes([
                 __DIR__ . '/../database/migrations/2025_07_21_000001_create_processes_table.php'
