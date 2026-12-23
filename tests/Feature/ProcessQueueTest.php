@@ -102,6 +102,17 @@ class ProcessQueueTest extends TestCase
         $run();
         Mail::assertSent(Lockdown::class, 1);
         Mail::assertSent(Lockdown::class, fn(Lockdown $mail) => $mail->hasTo('dev@example.com') && !$mail->hasTo('client@example.com'));
+        Mail::assertSent(Lockdown::class, function (Lockdown $mail) use ($process): bool {
+            $html = $mail->render();
+            $this->assertTrue($mail->hasSubject(sprintf('%s - process %d [default] retrying, channel waiting', config('app.name'), $process->id)));
+            $this->assertStringContainsString('Process retrying', $html);
+            $this->assertStringNotContainsString('Soft Lockdown', $html);
+            $this->assertStringContainsString('Channel default waits for it: next attempt after ' . now()->addMinute()->toDateTimeString(), $html);
+            $this->assertStringContainsString('after 50 failed attempts the process ends as ERROR', $html);
+            $this->assertStringContainsString('Last error: Magento 503', $html);
+
+            return true;
+        });
 
         $run();
         Mail::assertSent(Lockdown::class, 1);

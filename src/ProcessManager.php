@@ -101,15 +101,17 @@ class ProcessManager implements Contracts\ProcessManager
             if ($this->model->attempts === config('process-manager.notify_on_retry_attempts')) {
                 $this->notify(
                     config('app.notify_on_error'),
-                    config('app.name') . ' - PROCESS MANAGER RETRY',
+                    sprintf('%s - process %d [%s] retrying, channel waiting', config('app.name'), $this->model->id, $this->channel),
                     sprintf(
-                        'Process %d [%s] failed %d times and is still retrying: %s',
+                        'Process %d failed %d times. Channel %s waits for it: next attempt after %s, after %d failed attempts the process ends as ERROR. Last error: %s',
                         $this->model->id,
-                        $this->channel,
                         $this->model->attempts,
+                        $this->channel,
+                        $this->model->retry_after->toDateTimeString(),
+                        self::MAX_RETRIES,
                         $e->getMessage(),
                     ),
-                    Lockdown::LOCKDOWN_TYPE_SOFTLY,
+                    Lockdown::LOCKDOWN_TYPE_RETRY,
                     $details,
                 );
             }

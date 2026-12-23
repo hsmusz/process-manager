@@ -13,6 +13,7 @@ class Lockdown extends Mailable
 
     public const string LOCKDOWN_TYPE_SOFTLY = 'softly';
     public const string LOCKDOWN_TYPE_HARD = 'hard';
+    public const string LOCKDOWN_TYPE_RETRY = 'retry';
 
     protected array $details;
     protected string $msg;
@@ -31,7 +32,11 @@ class Lockdown extends Mailable
         $this->subject($this->subject)
             ->view('process-manager::mails.lockdown', [
                 'msg' => $this->msg,
-                'heading' => $this->type === self::LOCKDOWN_TYPE_SOFTLY ? 'Soft Lockdown' : 'LOCKDOWN!',
+                'heading' => match ($this->type) {
+                    self::LOCKDOWN_TYPE_SOFTLY => 'Soft Lockdown',
+                    self::LOCKDOWN_TYPE_RETRY => 'Process retrying',
+                    default => 'LOCKDOWN!',
+                },
                 'details' => $this->details,
             ]);
 
