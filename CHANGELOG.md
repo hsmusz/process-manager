@@ -10,6 +10,29 @@ jej wpis zostaje włączony do wpisu wersji).
 
 Każdy wpis ma sekcję **Wdrożenie** z krokami ręcznymi albo informacją, że ich nie ma.
 
+## [1.6.0] — 2026-12-23 · wydanie
+
+Zakres: `1.5.0..1.6.0` · 3 commity
+
+### Dodane
+- Tytuły i nagłówki maili paczki (proces ponawiany, blokada procesu, soft lock komendy,
+  przerwana komenda) pochodzą z tłumaczeń `process-manager::mails.*`. Aplikacja nadpisuje je
+  w `lang/vendor/process-manager/<locale>/mails.php` (także częściowo; publikacja:
+  `vendor:publish --tag=lang`). Klucz bez tłumaczenia w locale aplikacji dostaje domyślny
+  tekst angielski paczki. Domyślne teksty są takie jak dotąd.
+- Typ maila `Lockdown::LOCKDOWN_TYPE_WARNING` z nagłówkiem `Warning` - dla ostrzeżeń
+  aplikacji, które nie są soft lockiem ani blokadą.
+
+### Zmienione
+- Mail o procesie, który wciąż się ponawia (po `notify_on_retry_attempts` nieudanych próbach),
+  trafia do `app.notify_on_error` zamiast do `notify_on_lockdown`. — _w 1.5.1_
+- Ten mail ma własny nagłówek `Process retrying` i tytuł
+  `<app> - process <id> [<kanał>] retrying, channel waiting`; treść podaje kanał czekający
+  na proces, czas następnej próby, limit prób do `ERROR` i ostatni błąd. — _w 1.5.2_
+
+### Wdrożenie
+- Bez kroków ręcznych.
+
 ## [1.5.2] — 2026-12-23 · hotfix
 
 Zakres: `1.5.1..1.5.2` · 1 commit
