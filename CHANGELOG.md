@@ -10,6 +10,20 @@ jej wpis zostaje włączony do wpisu wersji).
 
 Każdy wpis ma sekcję **Wdrożenie** z krokami ręcznymi albo informacją, że ich nie ma.
 
+## [1.5.2] — 2026-12-23 · hotfix
+
+Zakres: `1.5.1..1.5.2` · 1 commit
+
+### Zmienione
+- Mail o procesie, który wciąż się ponawia (po `notify_on_retry_attempts` nieudanych próbach),
+  ma własny nagłówek `Process retrying` i tytuł
+  `<app> - process <id> [<kanał>] retrying, channel waiting`. Treść podaje kanał czekający
+  na ten proces, czas następnej próby, limit prób, po którym proces kończy się `ERROR`,
+  i ostatni błąd. Nagłówek `Soft Lockdown` zostaje tylko dla soft locka komend.
+
+### Wdrożenie
+- Bez kroków ręcznych.
+
 ## [1.5.1] — 2026-11-19 · hotfix
 
 Zakres: `1.5.0..1.5.1` · 1 commit
